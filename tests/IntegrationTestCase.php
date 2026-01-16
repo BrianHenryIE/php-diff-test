@@ -46,7 +46,7 @@ abstract class IntegrationTestCase extends TestCase
         $this->deleteDir($dir);
     }
 
-    protected function deleteDir($dir)
+    protected function deleteDir(string $dir): void
     {
         if (!file_exists($dir)) {
             return;
@@ -77,7 +77,7 @@ abstract class IntegrationTestCase extends TestCase
         return $shellOutput;
     }
 
-    public function shell($command, array $env = [])
+    public function shell($command, array $env = []): void
     {
 
 //        $newpath = getenv('PATH');
@@ -93,6 +93,8 @@ abstract class IntegrationTestCase extends TestCase
             $this->testsWorkingDir
         );
 
-        proc_close($resource);
+        if (is_resource($resource)) {
+            proc_close($resource);
+        }
     }
 }
