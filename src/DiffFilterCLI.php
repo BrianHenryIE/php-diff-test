@@ -107,7 +107,8 @@ class DiffFilterCLI extends Command
              'granularity',
              null,
              InputArgument::OPTIONAL,
-             '`line`|`file`. Return test cases that cover anywhere in files in the diff or specific to lines changed in the diff',
+             '`line`|`file`. Return test cases that cover anywhere in files in the diff '
+             . 'or specific to lines changed in the diff',
          );
     }
 

@@ -95,5 +95,4 @@ abstract class IntegrationTestCase extends TestCase
 
         proc_close($resource);
     }
-
 }

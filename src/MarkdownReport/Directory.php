@@ -135,7 +135,12 @@ class Directory extends Renderer
             if ($this->hasBranchCoverage) {
                 // TODO: links need to take into account the urlBase (and basePath).
                 $data['name'] = sprintf(
-                    '%s <a class="small" href="%s.html">[line]</a> <a class="small" href="%s_branch.html">[branch]</a> <a class="small" href="%s_path.html">[path]</a>',
+                    implode(' ', [
+                    '%s',
+                    '<a class="small" href="%s.html">[line]</a>',
+                    '<a class="small" href="%s_branch.html">[branch]</a>',
+                    '<a class="small" href="%s_path.html">[path]</a>',
+                    ]),
                     $node->name(),
                     $node->name(),
                     $node->name(),
@@ -154,7 +159,12 @@ class Directory extends Renderer
             }
         }
 
-        $templateName = $this->templatePath . ($this->hasBranchCoverage ? 'directory_item_branch.html' : 'directory_item.html');
+        $templateName = sprintf(
+            '%sdirectory_item%s.html',
+            $this->templatePath,
+            ($this->hasBranchCoverage ? '_branch.html' : ''
+            )
+        );
 
         $template = new Template($templateName, '{{', '}}');
         $template->setVar([
