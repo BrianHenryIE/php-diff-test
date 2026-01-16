@@ -13,6 +13,7 @@ use SebastianBergmann\CodeCoverage\Driver\XdebugDriver;
 use SebastianBergmann\CodeCoverage\Filter;
 use SebastianBergmann\CodeCoverage\Report\PHP as PhpReportWriter;
 use stdClass;
+use TypeError;
 
 class DiffCoverage
 {
@@ -118,7 +119,7 @@ class DiffCoverage
             function (?CodeCoverage $mergedCoverage, string $coverageFilePath): ?CodeCoverage {
                 try {
                     $coverage = (fn() => include $coverageFilePath )() ?: null;
-                } catch (Exception $exception) {
+                } catch (TypeError $_throwable) {
                     throw new Exception(
                         sprintf(
                             "Coverage file: %s probably created with an incompatible PHPUnit version.",
