@@ -61,8 +61,8 @@ class DiffFilter
             }
         }
 
-        $phpFilesFilter = function ($filePath) {
-            str_ends_with($filePath, '.php');
+        $phpFilesFilter = function (string $filePath): bool {
+            return str_ends_with($filePath, '.php');
         };
 
         $diffFilesLineRanges = $this->diffLines->getChangedLines(
