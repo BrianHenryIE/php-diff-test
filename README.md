@@ -3,8 +3,7 @@
 # PHP Coverage Filter
 
 * Run only the tests that cover lines that have been changed.
-* View the report for only files that have been changed. 
-* Generate code coverage report in markdown.
+* View the report for only files that have been changed.
 
 Goals:
 
@@ -108,8 +107,6 @@ Rough notes
 
 ## GitHub Actions
 
-[![PHPUnit ](.github/example-github-pr-comment.png)](https://github.com/BrianHenryIE/strauss/pull/139#issuecomment-2614192979) 
-
 Rough notes:
 
 ```yaml
@@ -194,18 +191,6 @@ jobs:
           # Generate the HTML report for the filtered code coverage report.
           ./tools/phpcov merge tests/_reports/branch/ --html tests/_reports/diff/html
 
-      - name: Generate code coverage markdown report
-        if: ${{ matrix.php-version == '8.2' && github.event_name == 'pull_request' }}
-        run: |
-          ./tools/php-diff-test markdown-report --input-file "./tests/_reports/branch/branch.cov" --output-file code-coverage.md
-
-      - name: Add code coverage comment/reply to PR
-        uses: mshick/add-pr-comment@v2
-        if: ${{ matrix.php-version == '8.2' && github.event_name == 'pull_request' }}
-        with:
-          message-path: |
-            code-coverage.md
-
       - name: Add code coverage output to gh-pages
         working-directory: tests/_reports/html
         run: |
@@ -248,6 +233,7 @@ jobs:
 
 ## See Also
 
+* [brianhenryie/php-codecoverage-markdown](https://github.com/brianhenryie/php-codecoverage-markdown)
 * https://github.com/robiningelbrecht/phpunit-coverage-tools
 * https://docs.phpunit.de/en/10.5/extending-phpunit.html
 * https://localheinz.com/articles/2023/02/14/extending-phpunit-with-its-new-event-system/

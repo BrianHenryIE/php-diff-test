@@ -1,11 +1,13 @@
 # Change Log
 
+## 0.10.0 February 2026
+
+* Remove: markdown-report command (moved to brianhenryie/php-codecoverage-markdown)
+
 ## 0.9.0 June 2025
 
-* Add: `--covered-files` allow list to `markdown-report`
 * Fix: check file exists before trying to count the number of lines in it
 * Fix: remove data provider indexes
-* Improve: hyperlinking in `markdown-report` – `--base-url=https://github.com/<company/project>/blob/<sha>/%s`
 
 ## 0.8.1 January 2025
 
@@ -14,7 +16,6 @@
 
 ## 0.8.0 November 2024
 
-* Add markdown report – `difftest markdown-report --input-file=/path/to/php.cov` – for use in GitHub Actions 
 * Fix: Handle exception when code coverage file cannot be parsed
 
 ## 0.7.1 November 2024

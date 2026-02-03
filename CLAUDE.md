@@ -6,10 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **php-diff-test** is a CLI tool that enables developers to run only the tests that cover code changed in a git diff. It parses PHP code coverage files (`.cov`) and git diffs to determine which test cases are relevant to changed lines, dramatically speeding up TDD workflows.
 
-The tool provides three main commands:
+The tool provides two main commands:
 - `filter`: Generates a PHPUnit/Codeception filter to run only relevant tests
 - `coverage`: Creates filtered `.cov` files containing only changed files for HTML reports
-- `markdown-report`: Generates markdown coverage reports for GitHub PR comments
 
 ## Development Commands
 
@@ -67,8 +66,6 @@ The architecture follows a pipeline pattern where git diffs and code coverage fi
 
 3. **DiffCoverage** (`src/DiffCoverage.php`): Filters entire code coverage objects to include only files present in the diff. Uses PHPUnit's CodeCoverage classes to manipulate `.cov` files.
 
-4. **MarkdownReport** (`src/MarkdownReport/`): Generates GitHub-flavored markdown reports from filtered coverage data. Based on PHPUnit's HTML report generation but outputs markdown tables.
-
 ### CLI Commands
 
 Each CLI command (`*CLI.php`) is a Symfony Console Command that:
@@ -87,8 +84,6 @@ Git Diff (main...HEAD) → DiffLines → Changed line ranges
 Coverage Files (*.cov) ─────────────→ DiffFilter → PHPUnit filter string
                                           ↓
                                       DiffCoverage → Filtered .cov file → HTML report
-                                          ↓
-                                    MarkdownReport → Markdown for PR comments
 ```
 
 ### Test Organization
