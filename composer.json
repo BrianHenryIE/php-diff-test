@@ -33,6 +33,7 @@
   },
   "require-dev": {
     "mockery/mockery": "*",
+    "phpstan/extension-installer": "^1.4",
     "phpstan/phpstan": "*",
     "phpstan/phpstan-mockery": "^2.0",
     "squizlabs/php_codesniffer": "*"
@@ -75,7 +76,8 @@
   },
   "config": {
     "allow-plugins": {
-      "dealerdirect/phpcodesniffer-composer-installer": true
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "phpstan/extension-installer": true
     },
     "sort-packages": true,
     "platform": {
