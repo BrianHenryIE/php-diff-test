@@ -27,7 +27,7 @@ class DiffFilter
     protected $cwd;
 
     public function __construct(
-        $cwd, // Repository working directory, with trailing slash.
+        string $cwd, // Repository working directory, with trailing slash.
         ?DiffLines $diffLines = null
     ) {
         $this->cwd = $cwd;
