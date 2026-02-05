@@ -42,7 +42,7 @@ class DiffLinesTest extends TestCase
 
         $reflection = new \ReflectionClass($diffLines);
         $method = $reflection->getMethod('getNumberOfLinesInAFile');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $result = $method->invoke($diffLines, $tempFile);
 
@@ -62,7 +62,7 @@ class DiffLinesTest extends TestCase
 
         $reflection = new \ReflectionClass($diffLines);
         $method = $reflection->getMethod('getNumberOfLinesInAFile');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $result = $method->invoke($diffLines, '/nonexistent/file.php');
 
@@ -99,7 +99,7 @@ class DiffLinesTest extends TestCase
 
         $reflection = new \ReflectionClass($diffLines);
         $method = $reflection->getMethod('getChangedFiles');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $result = $method->invoke($diffLines, $repository, 'main', 'HEAD~0');
 
@@ -127,7 +127,7 @@ class DiffLinesTest extends TestCase
 
         $reflection = new \ReflectionClass($diffLines);
         $method = $reflection->getMethod('getChangedLinesPerFile');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $result = $method->invoke($diffLines, $file, $tempFile);
 
@@ -161,7 +161,7 @@ class DiffLinesTest extends TestCase
 
         $reflection = new \ReflectionClass($diffLines);
         $method = $reflection->getMethod('getChangedLinesPerFile');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $result = $method->invoke($diffLines, $file, $tempFile);
 

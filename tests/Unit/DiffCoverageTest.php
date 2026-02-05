@@ -49,7 +49,7 @@ class DiffCoverageTest extends TestCase
 
         $reflection = new \ReflectionClass($diffCoverage);
         $method = $reflection->getMethod('isNonTestPhpFile');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $this->assertTrue($method->invoke($diffCoverage, '/project/src/MyClass.php'));
     }
@@ -64,7 +64,7 @@ class DiffCoverageTest extends TestCase
 
         $reflection = new \ReflectionClass($diffCoverage);
         $method = $reflection->getMethod('isNonTestPhpFile');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $this->assertFalse($method->invoke($diffCoverage, '/project/tests/MyTest.php'));
     }
@@ -79,7 +79,7 @@ class DiffCoverageTest extends TestCase
 
         $reflection = new \ReflectionClass($diffCoverage);
         $method = $reflection->getMethod('isNonTestPhpFile');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $this->assertFalse($method->invoke($diffCoverage, '/project/src/config.txt'));
     }
@@ -94,7 +94,7 @@ class DiffCoverageTest extends TestCase
 
         $reflection = new \ReflectionClass($diffCoverage);
         $method = $reflection->getMethod('isNonTestPhpFile');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $this->assertFalse($method->invoke($diffCoverage, '/project/tests/Fixtures/Helper.php'));
     }
@@ -112,7 +112,7 @@ class DiffCoverageTest extends TestCase
 
         $reflection = new \ReflectionClass($diffCoverage);
         $method = $reflection->getMethod('prepareOutputPath');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $outputPath = $tempDir . '/output.cov';
         $result = $method->invoke($diffCoverage, $outputPath);
@@ -137,7 +137,7 @@ class DiffCoverageTest extends TestCase
 
         $reflection = new \ReflectionClass($diffCoverage);
         $method = $reflection->getMethod('prepareOutputPath');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $result = $method->invoke($diffCoverage, 'relative/output.cov');
 
@@ -162,7 +162,7 @@ class DiffCoverageTest extends TestCase
 
         $reflection = new \ReflectionClass($diffCoverage);
         $method = $reflection->getMethod('prepareOutputPath');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $outputPath = 'nested/deep/dir/output.cov';
         $result = $method->invoke($diffCoverage, $outputPath);
@@ -192,7 +192,7 @@ class DiffCoverageTest extends TestCase
 
         $reflection = new \ReflectionClass($diffCoverage);
         $method = $reflection->getMethod('mergeCoverageFiles');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         try {
             $method->invoke($diffCoverage, [$tempFile]);
@@ -211,7 +211,7 @@ class DiffCoverageTest extends TestCase
 
         $reflection = new \ReflectionClass($diffCoverage);
         $method = $reflection->getMethod('mergeCoverageFiles');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $result = $method->invoke($diffCoverage, []);
 

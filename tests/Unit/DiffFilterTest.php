@@ -34,7 +34,7 @@ class DiffFilterTest extends TestCase
 
         $reflection = new \ReflectionClass($diffFilter);
         $method = $reflection->getMethod('isNumberInRange');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $this->assertTrue($method->invoke($diffFilter, 5, [1, 10]));
         $this->assertTrue($method->invoke($diffFilter, 1, [1, 10]));
@@ -51,7 +51,7 @@ class DiffFilterTest extends TestCase
 
         $reflection = new \ReflectionClass($diffFilter);
         $method = $reflection->getMethod('isNumberInRange');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $this->assertFalse($method->invoke($diffFilter, 0, [1, 10]));
         $this->assertFalse($method->invoke($diffFilter, 11, [1, 10]));
@@ -68,7 +68,7 @@ class DiffFilterTest extends TestCase
 
         $reflection = new \ReflectionClass($diffFilter);
         $method = $reflection->getMethod('isNumberInRange');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         // Should work even with reversed range because method sorts
         $this->assertTrue($method->invoke($diffFilter, 5, [10, 1]));
@@ -84,7 +84,7 @@ class DiffFilterTest extends TestCase
 
         $reflection = new \ReflectionClass($diffFilter);
         $method = $reflection->getMethod('isNumberInRanges');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $ranges = [[1, 5], [10, 15], [20, 25]];
 
@@ -105,7 +105,7 @@ class DiffFilterTest extends TestCase
 
         $reflection = new \ReflectionClass($diffFilter);
         $method = $reflection->getMethod('rangeIntercepts');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         // Complete overlap
         $this->assertTrue($method->invoke($diffFilter, [1, 10], [5, 8]));
@@ -129,7 +129,7 @@ class DiffFilterTest extends TestCase
 
         $reflection = new \ReflectionClass($diffFilter);
         $method = $reflection->getMethod('rangeIntercepts');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         // No overlap
         $this->assertFalse($method->invoke($diffFilter, [1, 5], [10, 15]));
@@ -148,7 +148,7 @@ class DiffFilterTest extends TestCase
 
         $reflection = new \ReflectionClass($diffFilter);
         $method = $reflection->getMethod('rangeIntercepts');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         // Should handle reversed ranges
         $this->assertTrue($method->invoke($diffFilter, [10, 1], [5, 8]));
@@ -166,7 +166,7 @@ class DiffFilterTest extends TestCase
 
         $reflection = new \ReflectionClass($diffFilter);
         $method = $reflection->getMethod('fqdnToCodeceptionFriendlyShortname');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $result = $method->invoke(
             $diffFilter,
@@ -186,7 +186,7 @@ class DiffFilterTest extends TestCase
 
         $reflection = new \ReflectionClass($diffFilter);
         $method = $reflection->getMethod('fqdnToCodeceptionFriendlyShortname');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $result = $method->invoke($diffFilter, 'SimpleTest::testMethod');
 
@@ -212,7 +212,7 @@ class DiffFilterTest extends TestCase
 
         $reflection = new \ReflectionClass($diffFilter);
         $method = $reflection->getMethod('getCodeceptionSuites');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $result = $method->invoke($diffFilter, $tempDir);
 
@@ -242,7 +242,7 @@ class DiffFilterTest extends TestCase
 
         $reflection = new \ReflectionClass($diffFilter);
         $method = $reflection->getMethod('getCodeceptionSuites');
-        $method->setAccessible(true);
+        PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
         $result = $method->invoke($diffFilter, $tempDir);
 
