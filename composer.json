@@ -34,6 +34,7 @@
   "require-dev": {
     "mockery/mockery": "*",
     "phpstan/phpstan": "*",
+    "phpstan/phpstan-mockery": "^2.0",
     "squizlabs/php_codesniffer": "*"
   },
   "scripts": {
