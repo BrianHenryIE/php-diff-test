@@ -10,6 +10,7 @@ use Gitonomy\Git\Diff\FileChange;
 use Gitonomy\Git\Repository;
 use Gitonomy\Git\WorkingCopy;
 use Mockery;
+use ReflectionClass;
 
 /**
  * @coversDefaultClass \BrianHenryIE\PhpDiffTest\DiffLines
@@ -40,7 +41,7 @@ class DiffLinesTest extends TestCase
         $repository = Mockery::mock(Repository::class);
         $diffLines = new DiffLines('/tmp/', $repository);
 
-        $reflection = new \ReflectionClass($diffLines);
+        $reflection = new ReflectionClass($diffLines);
         $method = $reflection->getMethod('getNumberOfLinesInAFile');
         PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
@@ -60,7 +61,7 @@ class DiffLinesTest extends TestCase
         $repository = Mockery::mock(Repository::class);
         $diffLines = new DiffLines('/tmp/', $repository);
 
-        $reflection = new \ReflectionClass($diffLines);
+        $reflection = new ReflectionClass($diffLines);
         $method = $reflection->getMethod('getNumberOfLinesInAFile');
         PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
@@ -97,7 +98,7 @@ class DiffLinesTest extends TestCase
 
         $diffLines = new DiffLines('/tmp/', $repository);
 
-        $reflection = new \ReflectionClass($diffLines);
+        $reflection = new ReflectionClass($diffLines);
         $method = $reflection->getMethod('getChangedFiles');
         PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
@@ -125,7 +126,7 @@ class DiffLinesTest extends TestCase
         $repository = Mockery::mock(Repository::class);
         $diffLines = new DiffLines('/tmp/', $repository);
 
-        $reflection = new \ReflectionClass($diffLines);
+        $reflection = new ReflectionClass($diffLines);
         $method = $reflection->getMethod('getChangedLinesPerFile');
         PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
@@ -159,7 +160,7 @@ class DiffLinesTest extends TestCase
         $repository = Mockery::mock(Repository::class);
         $diffLines = new DiffLines('/tmp/', $repository);
 
-        $reflection = new \ReflectionClass($diffLines);
+        $reflection = new ReflectionClass($diffLines);
         $method = $reflection->getMethod('getChangedLinesPerFile');
         PHP_VERSION_ID < 80100 && $method->setAccessible(true);
 
