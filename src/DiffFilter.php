@@ -27,7 +27,7 @@ class DiffFilter
     protected $cwd;
 
     public function __construct(
-        $cwd, // Repository working directory, with trailing slash.
+        string $cwd, // Repository working directory, with trailing slash.
         ?DiffLines $diffLines = null
     ) {
         $this->cwd = $cwd;
@@ -61,8 +61,8 @@ class DiffFilter
             }
         }
 
-        $phpFilesFilter = function ($filePath) {
-            str_ends_with($filePath, '.php');
+        $phpFilesFilter = function (string $filePath): bool {
+            return str_ends_with($filePath, '.php');
         };
 
         $diffFilesLineRanges = $this->diffLines->getChangedLines(

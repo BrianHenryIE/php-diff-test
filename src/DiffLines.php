@@ -172,6 +172,6 @@ class DiffLines
         $file = new SplFileObject($path, 'r');
         $file->seek(PHP_INT_MAX);
 
-        return $file->key() - 1;
+        return $file->key();
     }
 }
